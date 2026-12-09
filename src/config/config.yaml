@@ -1,0 +1,59 @@
+project:
+  name: "purchase-intent-xai"
+  version: "1.0.0"
+  random_seed: 42
+
+paths:
+  dataset_csv: "dataset/ecommerce_sessions.csv"
+  data_dictionary_csv: "dataset/data_dictionary.csv"
+  artifacts_dir: "models"
+  preprocessor_file: "models/preprocessor.joblib"
+  model_file: "models/best_model.joblib"
+  pipeline_file: "models/full_pipeline.joblib"
+  thin_slice_file: "models/thin_slice_pipeline.joblib"
+  mlflow_tracking_uri: "sqlite:///mlflow.db"
+  mlflow_experiment_name: "ecommerce_purchase_intent"
+
+data:
+  target_column: "Converted"
+  test_size: 0.20
+  cv_folds: 5
+  include_page_values: true
+
+  numeric_count_columns:
+    - "Administrative"
+    - "Informational"
+    - "ProductRelated"
+
+  numeric_duration_columns:
+    - "Administrative_Duration"
+    - "Informational_Duration"
+    - "ProductRelated_Duration"
+
+  numeric_rate_columns:
+    - "BounceRates"
+    - "ExitRates"
+    - "PageValues"
+    - "SpecialDay"
+
+  categorical_string_columns:
+    - "Month"
+    - "VisitorType"
+
+  categorical_int_id_columns:
+    - "OperatingSystems"
+    - "Browser"
+    - "Region"
+    - "TrafficType"
+
+  boolean_columns:
+    - "Weekend"
+
+business:
+  conversion_value: 2000.0
+  intervention_cost: 150.0
+  default_threshold: 0.35
+
+api:
+  host: "0.0.0.0"
+  port: 8000
